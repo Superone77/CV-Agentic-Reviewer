@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>简历报告 - 简历面试助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>简历面试助手</h1>
+      <nav class="nav">
+        <a href="/">上传简历</a>
+        <a href="/report.html">查看报告</a>
+      </nav>
+    </header>
+
+    <div id="token-entry" class="token-entry">
+      <p>请输入您的 Token 以查看报告：</p>
+      <input type="text" id="token-input" placeholder="Token" />
+      <button type="button" id="load-report-btn">查看报告</button>
+    </div>
+
+    <div id="pending-view" class="pending-view hidden" aria-hidden="true">
+      <p>报告正在生成中，请稍后刷新或查收邮件。</p>
+      <button type="button" id="retry-btn">刷新状态</button>
+    </div>
+
+    <div id="failed-view" class="failed-view hidden" aria-hidden="true">
+      <p id="failed-message"></p>
+    </div>
+
+    <div id="report-view" class="report-view hidden" aria-hidden="true">
+      <div class="report-layout">
+        <aside class="report-toc">
+          <h3>目录</h3>
+          <nav id="toc-nav"></nav>
+        </aside>
+        <main class="report-content">
+          <section id="sec-summary" class="report-sec">
+            <h2>Summary</h2>
+            <div id="content-summary" class="report-md"></div>
+          </section>
+          <section id="sec-strengths" class="report-sec">
+            <h2>Strengths</h2>
+            <div id="content-strengths"></div>
+          </section>
+          <section id="sec-weaknesses" class="report-sec">
+            <h2>Weaknesses</h2>
+            <div id="content-weaknesses"></div>
+          </section>
+          <section id="sec-comments" class="report-sec">
+            <h2>Detailed comments</h2>
+            <div id="content-comments"></div>
+          </section>
+          <section id="sec-questions" class="report-sec">
+            <h2>Questions</h2>
+            <div id="content-questions"></div>
+          </section>
+          <section id="sec-overall" class="report-sec">
+            <h2>Overall assessment</h2>
+            <div id="content-overall"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <p>本报告由 AI 生成，仅供参考。</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

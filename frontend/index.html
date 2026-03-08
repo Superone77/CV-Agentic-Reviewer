@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>简历面试助手 - 上传简历</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>简历面试助手</h1>
+      <p class="subtitle">上传 PDF 简历，获取专业分析与面试问题建议</p>
+      <nav class="nav">
+        <a href="/">上传简历</a>
+        <a href="/report.html">查看报告</a>
+      </nav>
+    </header>
+
+    <section class="how-it-works">
+      <h2>使用流程</h2>
+      <ol>
+        <li><strong>上传并提交</strong>：上传简历 PDF、填写邮箱，可选填写期望投递岗位。</li>
+        <li><strong>收到通知</strong>：分析完成后将向您的邮箱发送报告链接。</li>
+        <li><strong>查看报告</strong>：点击邮件中的链接，或使用 Token 打开报告页。</li>
+      </ol>
+    </section>
+
+    <section id="upload-section" class="upload-section">
+      <form id="submit-form">
+        <div class="form-group">
+          <label for="file-input">简历 PDF *</label>
+          <input type="file" id="file-input" name="file" accept=".pdf" required />
+          <p class="hint">Max 10MB，仅分析前 15 页</p>
+        </div>
+        <div class="form-group">
+          <label for="email">邮箱 *</label>
+          <input type="email" id="email" name="email" required placeholder="your.email@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="position">期望投递岗位（可选）</label>
+          <textarea id="position" name="position_description" rows="2" placeholder="例如：后端开发、算法工程师..."></textarea>
+        </div>
+        <button type="submit" id="submit-btn">提交分析</button>
+      </form>
+      <p id="form-status" class="status"></p>
+    </section>
+
+    <section id="success-section" class="success-section hidden" aria-hidden="true">
+      <h2>提交成功</h2>
+      <p>请保存您的 Token，用于查看报告：</p>
+      <div class="token-box">
+        <code id="success-token"></code>
+        <button type="button" id="copy-token-btn">复制</button>
+      </div>
+      <p class="hint">分析在后台进行，完成后将向您的邮箱发送报告链接。您也可以<a id="go-report-link" href="">直接打开报告页</a>（报告就绪后即可查看）。</p>
+    </section>
+  </div>
+  <footer class="footer">
+    <p>本报告由 AI 生成，仅供参考，请结合自身判断使用。</p>
+  </footer>
+  <script src="upload.js"></script>
+</body>
+</html>
